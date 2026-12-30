@@ -1,4 +1,4 @@
-<!-- Orbite-1 1 b784aa83526ec435123a5ccbea1bbf3c6d1ad95c39c5b382c468019e93db1471 -->
+<!-- Orbite-1 2 01d3794706a7cf7ac7bd7943622cea410b97e7d0f00171a9eadd2c0469958c82 -->
 <!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orbite • Organisation personnelle</title>
 <style>[hidden]{display:none!important}
 *{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#182f2c;font:15px/1.5 system-ui}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:white;padding:18px 5%;justify-content:space-between;border-bottom:1px solid #dedfd8}strong{font-size:23px;letter-spacing:-1px}button,input,textarea,select{font:inherit;border:1px solid #dadfd9;background:white;border-radius:12px;padding:11px 15px;color:inherit;max-width:100%}button{cursor:pointer;font-weight:550;font-size:14px}button:hover{border-color:#57a68c}button.active,.primary{background:#154c40;color:white;border-color:transparent}main{width:min(1120px,92%);margin:42px auto}h1{font:normal clamp(32px,5vw,48px) Georgia;margin:8px 0 24px}h2{font-size:19px;margin:0}small,label{color:#60746d;font-size:13px}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start}article,dialog{background:white;border:1px solid #e0e4de;border-radius:22px;padding:24px;min-width:0}dialog{width:min(480px,95vw);color:inherit}dialog::backdrop{background:#102e2866}#hero{background:radial-gradient(ellipse at 92% 0%,#447666,transparent 58%),#113c35;color:white;border:0;padding:30px}#hero small{color:#c3dfcf}#hero h2{font:30px Georgia;margin:16px 0}textarea,label input,select,#search{width:100%;display:block;margin:10px 0;resize:vertical}#hero textarea{color:#193d35;padding:18px}#hero button{background:#d7f694;color:#143a2f;border:0}.line{justify-content:space-between}.card{border-top:1px solid #e1e6df;padding:16px 0;margin-top:12px;overflow-wrap:anywhere}.card button{padding:6px 10px;font-size:12px}.body{white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0}.tag{background:#e8f3e8;padding:4px 9px;border-radius:8px;color:#245945;font-size:12px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(151px,1fr));gap:12px;margin:18px 0}.stats b{display:block;font-size:24px}#answer{margin-top:18px}summary{cursor:pointer;margin:15px 0}button:disabled{opacity:.55} @media(max-width:750px){.grid{grid-template-columns:1fr}header{justify-content:center}main{margin:22px auto}article,#hero{padding:18px}nav button{font-size:12px;padding:10px}}
@@ -9,7 +9,7 @@ body{background:#050c15;color:#e4f5ff}header,article,dialog,#hero,.stage aside{b
 #talk{margin:12px 0;padding:12px;border-radius:14px;background:#06111e;border:1px solid #264655}#talk button{font-size:12px;padding:7px 9px}#feed{max-height:206px;overflow:auto;margin:8px 0;font-size:14px}.bubble{border-top:1px solid #1a384b;padding:6px 0}.bubble .body{margin:2px 0}#msg{padding:9px;font-size:14px}#review{max-height:90vh;overflow:auto}#reviewText{font-size:14px}#reader{top:8%;max-height:35%}
 body{overflow:hidden}.stage{display:block;width:100vw;height:100dvh;margin:0}.space{height:100%;border:0;border-radius:0}.tools{justify-content:center;bottom:2vh}.hint{left:50%;transform:translateX(-50%);white-space:nowrap}#sheet{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(590px,94vw);max-height:86dvh;overflow:auto;background:#061523f5;border:1px solid #396d87;box-shadow:0 12px 120px #000b;border-radius:24px;padding:22px;animation:dive .45s ease-out}#sheet>.line{margin-bottom:20px}#sheet h2{flex:1;text-align:center;overflow-wrap:anywhere}#reader{position:static;width:auto;max-height:none;animation:none}#home{grid-template-columns:1fr}.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}.folders button{min-height:84px;font-size:16px}.folders button:hover{transform:scale(1.035);transition:.25s}#feed{max-height:35vh}#sheet nav{flex-wrap:wrap}@keyframes dive{from{transform:translate(-50%,-50%) scale(.48);opacity:.1}to{transform:translate(-50%,-50%) scale(1)}}@media(prefers-reduced-motion:reduce){#sheet{animation:none}}
 </style>
-<div hidden><span id="status"></span><span id="heading"></span><button id="brain"></button><button id="work"></button></div><div id="stage" class="stage"><div class="space"><canvas id="network" aria-label="Réseau en trois dimensions. Les sept rubriques sont aussi accessibles par les boutons."></canvas><div class="hint">Tourne pour ouvrir · Clique pour explorer</div><div class="tools"><button onclick="toolsPage('libraryBox','Recherche & sauvegardes')">⌕ Recherche</button><button onclick="toolsPage('business','Activité')">Activité</button><button id="openBtn">Ouvrir ADN</button><button id="autoBtn">▷ Rotation</button><button id="minusBtn" aria-label="Réduire">−</button><button id="plusBtn" aria-label="Agrandir">＋</button><button id="resetBtn">Recentrer</button><button id="motionBtn">Ⅱ Effets</button></div><button hidden id="backBtn">← Vue globale</button></div></div><div id="sheet" hidden><div class="line"><button onclick="goBack()">← Retour</button><h2 id="sheetTitle"></h2><button onclick="closeAll()">× Fermer</button></div><section id="folder" hidden><div hidden><div class="line"><h2>Branches</h2><small id="total"></small></div><div id="branches"></div></div><div id="spaces"></div><div class="line" id="addLine"><b id="branchTitle"></b><button class="primary" onclick="edit(kinds[branch])">＋ Ajouter</button></div><div id="talk"><div class="line"><b id="chatName"></b><button onclick="clearChat()">Effacer</button></div><div id="feed" aria-live="polite"></div><nav><button onclick="chatSend(1)">Aujourd’hui</button><button onclick="chatSend(2)">Ma journée complète</button></nav><textarea rows="2" id="msg" maxlength="1600" placeholder="Que dois-je faire aujourd’hui ?"></textarea><div class="line"><small>Agenda local · IA via API</small><button class="primary" id="sendChat" onclick="chatSend()">Envoyer</button></div></div><div id="sideList"></div></section><div id="reader" hidden></div><div id="libraryBox" hidden><article style="margin:0 0 14px;padding:10px 14px"><div class="line"><input type="search" id="lookup" style="flex:1;min-width:170px" placeholder="Rechercher une note, un client, un projet…   Ctrl + K" oninput="findAll()"><button id="pins" onclick="toolsPage('home','Assistant');question.focus();question.scrollIntoView({block:'center'})">Assistant</button></div><div id="hits" style="max-height:300px;overflow:auto"></div></article><article style="margin-top:22px"><div class="line"><h2>Mes données · Orbite 1</h2><nav><button onclick="backup()">Exporter une sauvegarde</button><button onclick="restoreFile.click()">Importer</button><input hidden type="file" id="restoreFile" accept=".json"></nav></div><small>Les fiches restent dans le profil local de cette application. Exporte une copie avant de déplacer le fichier, de changer de navigateur ou d’effacer les données. Évite la navigation privée.</small></article></div><section id="home" hidden class="grid"><div><article id="hero"><small>✳ &nbsp; ASSISTANT</small><h2>Sur quoi travaille-t-on ?</h2>
+<div hidden><span id="status"></span><span id="heading"></span><button id="brain"></button><button id="work"></button></div><div id="stage" class="stage"><div class="space"><canvas id="network" aria-label="Réseau en trois dimensions. Les sept rubriques sont aussi accessibles par les boutons."></canvas><div class="hint">Glisse à gauche ou à droite pour révéler les branches</div><div class="tools"><button onclick="toolsPage('libraryBox','Recherche & sauvegardes')">⌕ Recherche</button><button onclick="toolsPage('business','Activité')">Activité</button><button id="openBtn">Ouvrir ADN</button><button id="autoBtn">▷ Rotation</button><button id="minusBtn" aria-label="Réduire">−</button><button id="plusBtn" aria-label="Agrandir">＋</button><button id="resetBtn">Recentrer</button><button id="motionBtn">Ⅱ Effets</button></div><button hidden id="backBtn">← Vue globale</button></div></div><div id="sheet" hidden><div class="line"><button onclick="goBack()">← Retour</button><h2 id="sheetTitle"></h2><button onclick="closeAll()">× Fermer</button></div><section id="folder" hidden><div hidden><div class="line"><h2>Branches</h2><small id="total"></small></div><div id="branches"></div></div><div id="spaces"></div><div class="line" id="addLine"><b id="branchTitle"></b><button class="primary" onclick="edit(kinds[branch])">＋ Ajouter</button></div><div id="talk"><div class="line"><b id="chatName"></b><button onclick="clearChat()">Effacer</button></div><div id="feed" aria-live="polite"></div><nav><button onclick="chatSend(1)">Aujourd’hui</button><button onclick="chatSend(2)">Ma journée complète</button></nav><textarea rows="2" id="msg" maxlength="1600" placeholder="Que dois-je faire aujourd’hui ?"></textarea><div class="line"><small>Agenda local · IA via API</small><button class="primary" id="sendChat" onclick="chatSend()">Envoyer</button></div></div><div id="sideList"></div></section><div id="reader" hidden></div><div id="libraryBox" hidden><article style="margin:0 0 14px;padding:10px 14px"><div class="line"><input type="search" id="lookup" style="flex:1;min-width:170px" placeholder="Rechercher une note, un client, un projet…   Ctrl + K" oninput="findAll()"><button id="pins" onclick="toolsPage('home','Assistant');question.focus();question.scrollIntoView({block:'center'})">Assistant</button></div><div id="hits" style="max-height:300px;overflow:auto"></div></article><article style="margin-top:22px"><div class="line"><h2>Mes données · Orbite 2</h2><nav><button onclick="backup()">Exporter une sauvegarde</button><button onclick="restoreFile.click()">Importer</button><input hidden type="file" id="restoreFile" accept=".json"></nav></div><small>Les fiches restent dans le profil local de cette application. Exporte une copie avant de déplacer le fichier, de changer de navigateur ou d’effacer les données. Évite la navigation privée.</small></article></div><section id="home" hidden class="grid"><div><article id="hero"><small>✳ &nbsp; ASSISTANT</small><h2>Sur quoi travaille-t-on ?</h2>
 <textarea id="question" maxlength="3000" rows="4" placeholder="Prépare une légende Instagram pour la création d’un site vitrine…"></textarea>
 <div class="line"><small id="count"></small><button id="go" onclick="ask()">Préparer la demande →</button></div></article>
 <details><summary>Fiches sélectionnées</summary><div id="sources" class="body"></div></details>
@@ -279,89 +279,36 @@ function makeCore(){
  return {points,edges}
 }
 
-function drawBackdrop(g,w,h,t,s,b){
- if(!(w>0&&h>0&&s>0))return
- g.save()
- const n=Math.PI*2,X=w/2,R=.92*s,H=h*.716,cos=Math.cos,sin=Math.sin
- const stops=(grad,...colors)=>{colors.forEach((c,i)=>grad.addColorStop(i/(colors.length-1),c));return grad}
- const haze=(x,y,rx,ry,c)=>{
-   g.save();g.translate(x,y);g.scale(rx,ry)
-   g.fillStyle=stops(g.createRadialGradient(0,0,0,0,0,1),c+'',c.slice(0,7)+'00')
-   g.fillRect(-1,-1,2,2);g.restore()
+function cosmos(w,h){
+ const sky=document.createElement('canvas'),v=sky.getContext('2d')
+ const W=sky.width=Math.min(1600,Math.ceil(w*1.25)),H=sky.height=Math.min(1300,Math.ceil(h*1.25))
+ let seed=127,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const grid=Float32Array.from({length:65536},rand),at=(x,y)=>grid[(x&255)+((y&255)<<8)]
+ function noise(x,y){let i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j;a*=a*(3-2*a);b*=b*(3-2*b);return (at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b}
+ let neb=v.createImageData(W,H),pix=neb.data
+ for(let j=0,k=0;j<H;j++)for(let i=0;i<W;i++){
+ let x=i/W-.5,y=j/H-.5,X=x*4+8,Y=y*4+4,f=0
+ for(let a=.52;a>.003;a*=.53){f+=a*noise(X,Y);let u=X;X=1.74*X-1.11*Y;Y=1.11*u+1.74*Y}
+ let d=y+.48*x+.075*Math.sin(10*x+1.2)+.32*(f-.53),glow=Math.exp(-d*d*22),dust=Math.exp(-d*d*630),cloud=glow*(.21+Math.pow(f,3)*5.5)*(1-.74*dust)
+ let c=cloud*(.37+1.4*Math.abs(x)),blue=.5+.5*Math.sin(11*x+4*f),light=Math.pow(f,5)*glow
+ pix[k++]=4+c*(84-69*blue)+90*light;pix[k++]=6+c*(33+27*blue)+108*light;pix[k++]=19+c*(105+19*blue)+180*light;pix[k++]=255
  }
- g.fillStyle=stops(g.createLinearGradient(0,0,0,h),'#030713','#081327','#0c2036','#06111f','#030914')
- g.fillRect(0,0,w,h)
- haze(X,h*.41,s*2.35,h*.75,'#17598070')
- haze(X+s*.53*cos(t*.27),h*.55,s*1.35,s*1.28,'#24c9fd28')
- haze(X,H,w*.65,s*.29,'#479dd330')
- const grid=stops(g.createLinearGradient(0,H,0,h),'#4976a100','#4fbcef33','#6adfff18')
- g.lineWidth=.8;g.strokeStyle=grid;g.beginPath()
- for(let j=-15;j<=15;j++){g.moveTo(X+j*s*.13,H);g.lineTo(X+j*s*.61,h)}
- for(let j=0;j<12;j++){
-   let f=(j+(t*.63)%1)/12,y=H+(h-H)*f*f
-   g.moveTo(0,y);g.lineTo(w,y)
+ v.putImageData(neb,0,0)
+ v.globalCompositeOperation='lighter'
+ for(let i=0;i<W*H/91;i++){
+ let x=rand()*W,y=rand()*H,r=rand()**8+0.28
+ if(i%3===0)y=H*(.49-.48*(x/W-.5)+.22*(rand()+rand()-1))
+ v.globalAlpha=.12+rand()*.65;v.fillStyle=['#8dbdff','#ffe7db','#d6c6ff'][i%3];v.fillRect(x,y,r,r)
+ if(i%123===0){let a=v.createRadialGradient(x,y,0,x,y,10);a.addColorStop(0,'#fff');a.addColorStop(.15,'#89d4ff96');a.addColorStop(1,'#615aff00');v.fillStyle=a;v.fillRect(x-10,y-10,20,20);v.fillStyle='#fffd';v.fillRect(x-4,y,8,.56);v.fillRect(x,y-4,.56,8)}
  }
- g.stroke()
- haze(X,b+R*.12,R*1.86,R*.37,'#009dea50')
- haze(X,b+R*.11,R*.7,R*.72,'#48ceff38')
- g.translate(X,b)
- function ring(y,r,color,width=1,start=0,end=n,fill=false){
-   g.beginPath();g.ellipse(0,y,r*R,r*R*.162,0,start,end)
-   if(fill){g.fillStyle=color;g.fill()}else{g.strokeStyle=color;g.lineWidth=width;g.stroke()}
- }
- const metal=stops(g.createLinearGradient(-R,0,R,0),'#183453','#7797ae','#182d46','#091429','#101e33','#385b74','#061324','#699cbe','#0b1c2a')
- ring(.102*R,1.043,'#020712',1,0,n,true)
- ring(.09*R,1,'#58d8ffc0',1.25,0,Math.PI)
- ring(.063*R,1,metal,1,0,n,true)
- g.fillStyle=metal;g.fillRect(-R,0,2*R,.063*R)
- ring(.038*R,1,'#020c1a',2,0,Math.PI)
- ring(.035*R,1,'#33e7ffba',.8,0,Math.PI)
- ring(0,1,'#081221',1,0,n,true)
- ring(0,1,'#9bdbf5bf',1.2)
- ring(0,.965,'#365775')
- ring(0,.844,'#62e7ffae')
- ring(0,.785,'#143855',1,0,n,true)
- ring(0,.781,'#79daff9a')
- ring(0,.735,'#051527',1,0,n,true)
- for(let i=0;i<96;i++){
-   let a=t*.22+i*n/96,r=i%4?.907:.862
-   g.beginPath();g.moveTo(R*r*cos(a),R*.162*r*sin(a));g.lineTo(R*.945*cos(a),R*.153*sin(a))
-   g.strokeStyle=i%4?'#7fb0d690':'#ffe6b7';g.lineWidth=i%4?.85:1.55;g.stroke()
- }
- for(let i=0;i<6;i++){
-   let a=t*.53+i*n/6
-   ring(0,.807,i%2?'#77f9ff':'#54c5ff',1.7,a,a+.67)
-   a=i*n/6-t*.38
-   ring(0,.643,'#ffd9a3df',1.3,a,a+.39)
-   ring(0,.605,'#25cfffa8',.8,a,a+.94)
- }
- for(let i=0;i<4;i++)ring(0,.13+i*.112,'#9cedff80',.8)
- const fade=stops(g.createLinearGradient(0,0,0,-s*1.32),'#7beeff4f','#02caff19','#00bcf800')
- g.fillStyle=fade;g.beginPath();g.moveTo(-R*.52,0);g.lineTo(-R*1.08,-s*1.32);g.lineTo(R*1.08,-s*1.32);g.lineTo(R*.52,0);g.fill()
- for(let i=0;i<12;i++){
-   let k=sin(i*8.15+t*.34),x=k*R*.52
-   g.beginPath();g.moveTo(x,0);g.lineTo(x*2,-s*1.29);g.lineTo(x*2+R*.042,-s*1.29);g.closePath();g.globalAlpha=.16;g.fill()
- }
- g.globalAlpha=1
- haze(0,0,R*.84,R*.24,'#0eb7ff9a')
- haze(0,0,R*.35,R*.065,'#ccfcfff2')
- for(let i=1;i<=128;i++){
-   let v=((i*.618033989+t*(.012+i%7*.002))%1),x=(i*.41421356%1-.5)*w+sin(t*.4+i)*7
-   if(i<30)x*=.26+v*.45
-   let y=-v*(i<30?s*1.2:b)
-   g.globalAlpha=Math.min(1,v*7,(1-v)*6)*(.32+.24*sin(t*1.12+i))*(i<30?1.55:1)
-   g.fillStyle=i%7?'#93e7ff':'#ffe4b2'
-   g.beginPath();g.arc(x,y,.4+.29*(i%4),0,n);g.fill()
- }
- g.restore()
+ return sky
 }
-
 function initScene(){
 const {points,edges,hubs}=makeBrain(),cv=document.querySelector('canvas'),g=cv.getContext('2d'),cache=new Map()
 const N=points.length,core=makeCore()
 points.push(...core.points)
 for(const e of core.edges){let q=[e[0]+N,e[1]+N];q.dna=e.dna;edges.push(q)}
-let t=0,opening=0,manual=null,focus=-1,mag=0,tx=0,ty=0,goal=1,yaw=null,tilt=null,alive=!matchMedia('(prefers-reduced-motion: reduce)').matches,dirty=80
+let t=0,opening=0,manual=null,focus=-1,mag=0,tx=0,ty=0,goal=0,pos=0,kick=0,sky=null,alive=!matchMedia('(prefers-reduced-motion: reduce)').matches,dirty=80
 let w,h,d,angle=-.18,pitch=.12,zoom=1,spin=false,down=null,targets=[],last=0
 function bead(x,y,r,c){
  if(!cache.has(c)){
@@ -378,27 +325,32 @@ function ellipse(y,rx,ry,fill,stroke){
 function draw(){
  if(!w||!h||businessMode)return
  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h)
- let s=Math.min(w/3.5,h/3.16),cy=h*.444,b=h*.855,R=s*.87
- drawBackdrop(g,w,h,t,s,b)
+ let u=Math.abs(pos),s=Math.min(w/3.36,h/3.04),cy=h*.475
+ const margin=.052+u*.06
+ g.drawImage(sky,-w*(margin+pos*.043),-h*margin,w*(1+2*margin),h*(1+2*margin))
+ for(let i=0;i<148;i++){
+ let x=((i*.618033+.1+Math.sin(t*.04+i)*.008+pos*.096)%1+1)%1*w,y=(i*.37331+.036+t*.002)%1*h
+ g.globalAlpha=.48+.43*Math.sin(t*1.5+i);g.fillStyle='#bcdeff';g.beginPath();g.arc(x,y,.5+i%6*.16,0,7);g.fill()}
+ g.globalAlpha=1
  g.save();g.globalCompositeOperation='lighter'
  for(let j=0;j<20;j++){
  let band=j%2,offset=Math.floor(j/2),path=x=>h*(.47+.18*Math.sin(x*5.2+t*.42+band*3+offset*.035)+.06*Math.sin(x*10-t*.6+offset*.07))+(offset-5)*4
  let color=band?'#498df6':'#21dfe9'
- g.globalAlpha=.105;g.lineWidth=.85;g.strokeStyle=color;g.beginPath()
+ g.globalAlpha=.052;g.lineWidth=.85;g.strokeStyle=color;g.beginPath()
  for(let n=0;n<=90;n++)g.lineTo(w*n/90,path(n/90))
  g.stroke();let u=(t*(.078+j*.002)+j*.372)%1;if(band)u=1-u
  for(let k=0;k<15;k++){let x=u+(band?1:-1)*k*.003;g.globalAlpha=(1-k/15)*.64;g.fillStyle=color;g.fillRect(x*w,path(x),w*.0035,1.8)}
  }
  g.restore()
  cy+=Math.sin(t*1.6)*s*.018
- let a=angle+Math.sin(t*.58)*.07*(1-mag),A=Math.cos(a),B=Math.sin(a),C=Math.cos(pitch),D=Math.sin(pitch)
+ let a=angle+Math.sin(t*.58)*.045*(1-u),A=Math.cos(a),B=Math.sin(a),C=Math.cos(pitch),D=Math.sin(pitch)
  let p=points.map(({x,y,z,r,c},i)=>{
  let inside=i>=N
  if(inside){let theta=t*.59,xx=x*Math.cos(theta)+z*Math.sin(theta);z=z*Math.cos(theta)-x*Math.sin(theta);x=xx}
  else{let side=z<0?-1:1;z+=side*opening*(.66+.16*y);y+=opening*.08; if(!points[i].dna&&i%3)c=i%4?'#7db9d6':'#bddcea'}
- let u=x*A+z*B,v=z*A-x*B,Z=v*C+y*D,k=s*zoom*(1-.18*opening)*6/(6-Z)
- if(inside){k=Math.min(k,h*.437,w*.97);Z=v}
- return {x:u*k,y:-(inside?y:y*C-v*D)*k,z:Z,r:Math.max(.85,r*k),c,inside}})
+ let xp=x*A+z*B,v=z*A-x*B,Z=v*C+y*D,k=s*zoom*(1-.18*opening)*6/(6-Z)
+ if(inside){k=Math.min(h*(.16+.30*u+kick*.1),w*.75)*(1+Z*.056);Z=v}
+ return {x:xp*k,y:-(inside?y:y*C-v*D)*k,z:Z,r:Math.max(.72,r*k*(1-.64*u)),c,inside}})
  let center={x:0,y:0}
  for(let v of p){v.x+=w/2-center.x*mag;v.y+=cy-center.y*mag}
  let bins=Array.from({length:32},()=>[[],[]]),bin=z=>bins[Math.max(0,Math.min(31,Math.floor(16+z*10)))]
@@ -413,65 +365,69 @@ function draw(){
  if(crossing&&opening>.14)continue
  g.globalAlpha=inner?opening:Math.min(1,.22+i*.029)*(1-opening*.43)*(1-.48*mag)
  let a=p[e[0]],b=p[e[1]]
- g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineWidth=e.dna?2.1:Math.max(.5,s*.0046*zoom);g.strokeStyle=e.dna?(e[0]%2?'#fadc99':'#63edff'):e[0]%3?'#b3d5eb99':'#88d9ffac';g.stroke()}
+ g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineWidth=e.dna?2.25-1.42*u:Math.max(.39,Math.min(1.35,s*.005)*(1-.68*u));g.strokeStyle=e.dna?(e[0]%2?'#fadc99':'#63edff'):e[0]%3?'#b3d5eb99':'#88d9ffac';g.stroke()}
  balls.forEach(a=>{g.globalAlpha=a.inside?opening:Math.min(1,.24+i*.029)*(1-opening*.29)*(1-.3*mag);if(g.globalAlpha>.02)bead(a.x,a.y,a.r,a.c)})})
  g.globalAlpha=1;targets=[]
  for(let j=0;j<39;j++){
  let f=t*.78+j*.713,edge=edges[(Math.floor(f)*31+j*113)%edges.length],a=p[edge[0]],v=p[edge[1]]
  if(a.inside&&opening<.4||!a.inside&&opening>.14&&points[edge[0]].z*points[edge[1]].z<0)continue
  f%=1;g.globalAlpha=Math.sin(f*Math.PI);let x=a.x+(v.x-a.x)*f,y=a.y+(v.y-a.y)*f
- g.strokeStyle='#6bf9ff';g.lineWidth=1.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+(a.x-v.x)*.18,y+(a.y-v.y)*.18);g.stroke();bead(x,y,2.4,'#afffff')}
+ g.strokeStyle='#6bf9ff';g.lineWidth=1.6-u;g.beginPath();g.moveTo(x,y);g.lineTo(x+(a.x-v.x)*.18,y+(a.y-v.y)*.18);g.stroke();bead(x,y,2.4,'#afffff')}
  g.globalAlpha=1
- hubs.forEach((id,i)=>{let {x,y,r}=p[id],on=i===branch
- let strand=p[N+2*(62-10*i)+(i%2)],blend=Math.min(1,opening*1.35)
+ hubs.forEach((id,i)=>{let {x,y,r}=p[id],on=i===focus
+ let fade=Math.min(1,Math.max(0,(u-.046-i*.14)/.104))
+ if(fade<=0)return
+ let strand=p[N+2*(62-10*i)+(i%2)],blend=Math.min(1,opening*1.55)
+ g.save();g.globalAlpha=fade
  x+=(strand.x-x)*blend;y+=(strand.y-y)*blend;r+=(on?10-r:6-r)*blend
  if(blend>.65){x=Math.max(9,Math.min(w-9,x));y=Math.max(24,Math.min(h-70,y))}
- let pulse=(t*.72+i*.164)%1;g.globalAlpha=1-pulse;g.strokeStyle='#79f9ff';g.beginPath();g.arc(x,y,r+5+pulse*16,0,7);g.stroke();g.globalAlpha=1
+ let pulse=(t*.72+i*.164)%1;g.globalAlpha=fade*(1-pulse);g.strokeStyle='#79f9ff';g.beginPath();g.arc(x,y,r+5+pulse*16,0,7);g.stroke();g.globalAlpha=fade
  g.strokeStyle=on?'#fff5ce':'#82e9ff';g.lineWidth=on?2:1;g.beginPath();g.arc(x,y,r+5,0,7);g.stroke()
  g.shadowColor='#ffa552';g.shadowBlur=on?24:7;bead(x,y,r,on?'#fff2bb':'#ff9b50');g.shadowBlur=0
  let label=kinds[i],n=rows.filter(v=>v.kind===label).length
- g.font='600 12px system-ui';let width=g.measureText(label).width+29
- let X=Math.min(w-width-4,Math.max(4,x-width/2)),Y=Math.max(2,Math.min(h-32,y+r+8))
- for(let a=0;a<8&&targets.some(t=>Math.abs(Y-t.Y)<27&&X<t.X+t.width&&X+width>t.X);a++)Y+=Y>h*.64?-28:28
- if(blend>.55){X=i%2?7:w-width-7;Y=h*(.12+i*.108)-12}
- g.strokeStyle='#8bcee9';g.beginPath();g.moveTo(x,y+r);g.lineTo(X+width/2,Y);g.stroke()
- g.beginPath();g.roundRect(X,Y,width,24,8);g.fillStyle=on?'#96f7fa':'#061c2bef';g.fill();g.stroke()
- g.fillStyle=on?'#241911':'#fff0dd';g.fillText(label,X+7,Y+16);g.fillText(String(n),X+width-17,Y+16);targets.push({i,X,Y,width,x,y})})
+ g.font=w<540?'600 11px system-ui':'600 14px system-ui'
+ let width=g.measureText(label).width+g.measureText(String(n)).width+31
+ let gap=Math.min(w*.32,Math.max(110,h*.285)),X=i%2?Math.max(6,w/2-gap-width):Math.min(w-width-6,w/2+gap),Y=h*(.12+i*.11)-15
+ let end=i%2?X+width:X
+ g.strokeStyle='#a1e4ffb0';g.lineWidth=.92-u*.34;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+(end-x)*.44,y,end+(x-end)*.22,Y+15,end,Y+15);g.stroke()
+ g.beginPath();g.roundRect(X,Y,width,30,15);g.fillStyle=on?'#96f7fa':'#080f28ea';g.fill();g.stroke()
+ g.fillStyle=on?'#101427':'#effaff';g.fillText(label,X+10,Y+20);g.fillStyle=on?'#213450':'#9ae7ff';g.fillText(String(n),X+width-g.measureText(String(n)).width-10,Y+20)
+ if(fade>.22)targets.push({i,X,Y,width,x,y});g.restore()})
+ g.fillStyle='#d5ecff';g.font='12px system-ui';g.textAlign='center';g.fillText(Math.round(u*100)+' %   ·   '+targets.length+' / 7',w/2,h-(w<700?108:82));g.textAlign='start'
 }
-function resize(){w=cv.clientWidth;h=cv.clientHeight;d=Math.min(devicePixelRatio,1.5);cv.width=w*d;cv.height=h*d;draw()}
+function resize(){
+ w=cv.clientWidth;h=cv.clientHeight;if(!w||!h)return
+ d=Math.min(devicePixelRatio,2.25);cv.width=w*d;cv.height=h*d;sky=cosmos(w,h);draw()
+}
 new ResizeObserver(resize).observe(cv)
 function pause(){spin=false;autoBtn.textContent='▷ Rotation'}
-cv.onpointerdown=e=>{pause();yaw=tilt=null;cv.setPointerCapture(e.pointerId);down=[e.clientX,e.clientY,angle,pitch]}
-cv.onpointermove=e=>{if(!down)return;if(Math.abs(e.clientX-down[0])+Math.abs(e.clientY-down[1])>5){manual=null;leave();dirty=70}
-angle=down[2]+(e.clientX-down[0])*.009;pitch=down[3]+(e.clientY-down[1])*.007;draw()}
+function aim(u){goal=Math.max(-1,Math.min(1,u));dirty=75}
+function moveBy(z){pause();aim((goal<0?-1:1)*Math.max(0,Math.abs(goal)+z))}
+cv.onpointerdown=e=>{pause();cv.setPointerCapture(e.pointerId);down=[e.clientX,e.clientY,goal]}
+cv.onpointermove=e=>{if(!down)return;let dx=e.clientX-down[0];if(Math.abs(dx)>3){focus=-1;aim(down[2]+dx/Math.min(510,w*.68));if(Math.abs(goal)===1){down[0]=e.clientX;down[2]=goal}down[3]=true}}
 cv.onpointercancel=()=>down=null
-cv.onpointerup=e=>{if(!down)return;let click=Math.hypot(e.clientX-down[0],e.clientY-down[1])<5;down=null;if(click){let i=targets.findIndex(t=>Math.hypot(t.x-e.offsetX,t.y-e.offsetY)<15||e.offsetX>=t.X&&e.offsetX<=t.X+t.width&&e.offsetY>=t.Y&&e.offsetY<=t.Y+24);if(i>=0)choose(targets[i].i);else if(mag>.2||opening>.55)resetBtn.onclick()}}
-function scale(v){goal=Math.max(.65,Math.min(2.35,goal*v));if(goal>1.03){manual=1;fly(1.57,.035)}else if(manual===1){leave();manual=null;fly(-.18,.12)}dirty=70}
-cv.onwheel=e=>{e.preventDefault();scale(e.deltaY<0?1.12:.9)}
-plusBtn.onclick=()=>scale(1.15);minusBtn.onclick=()=>scale(.87)
-function leave(){if(focus>=0){goal=1;focus=-1}reader.hidden=true;backBtn.hidden=true}
-function fly(y,p){yaw=angle+Math.atan2(Math.sin(y-angle),Math.cos(y-angle));tilt=p;dirty=80}
-window.diveZoom=()=>{zoom=.91;dirty=70};window.focusBranch=i=>{pause();manual=1;focus=i;goal=1.65;backBtn.hidden=false;reader.hidden=true;let v=points[hubs[i]];fly(1.57,.035)}
-resetBtn.onclick=backBtn.onclick=()=>{pause();leave();goal=1;manual=null;fly(-.18,.12)}
-openBtn.onclick=()=>{pause();leave();manual=opening>.45?0:1;goal=1;fly(manual?1.57:-.18,.08)}
-autoBtn.onclick=()=>{if(spin)return pause();leave();manual=null;yaw=tilt=null;spin=true;alive=true;autoBtn.textContent='Ⅱ Rotation';sync()}
+cv.onpointerup=e=>{if(!down)return;let click=!down[3]&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6;down=null;if(click){let a=targets.find(a=>Math.hypot(a.x-e.offsetX,a.y-e.offsetY)<17||e.offsetX>=a.X&&e.offsetX<=a.X+a.width&&e.offsetY>=a.Y&&e.offsetY<=a.Y+30);if(a)choose(a.i);else if(!targets.length)moveBy(.19)}}
+cv.onwheel=e=>{e.preventDefault();moveBy(-Math.sign(e.deltaY)/7)}
+plusBtn.onclick=()=>moveBy(1/7);minusBtn.onclick=()=>moveBy(-1/7)
+window.diveZoom=()=>{kick=.115;dirty=80}
+window.focusBranch=i=>{pause();focus=i;aim(goal<0?-1:1)}
+resetBtn.onclick=backBtn.onclick=()=>{pause();focus=-1;aim(0)}
+openBtn.onclick=()=>{pause();focus=-1;aim(Math.abs(goal)>.96?0:goal<0?-1:1)}
+autoBtn.onclick=()=>{if(spin)return pause();if(Math.abs(goal)>.99)aim(0);spin=true;alive=true;autoBtn.textContent='Ⅱ Pause';sync()}
 function sync(){motionBtn.textContent=alive?'Ⅱ Effets':'▷ Effets'}
 motionBtn.onclick=()=>{alive=!alive;if(!alive)pause();sync()};sync()
 function tick(now){
  requestAnimationFrame(tick)
- if(businessMode||now-last<28||(!alive&&!dirty))return
- let dt=Math.min(.06,(now-last)/1000);last=now;if(alive)t+=dt;if(spin)angle+=dt*.39
- let k=1-Math.exp(-dt*5.7)
- if(yaw!==null){angle+=(yaw-angle)*k;pitch+=(tilt-pitch)*k}
- let u=Math.min(1,Math.max(0,(Math.abs(Math.sin(angle))-.37)/.54))
- opening+=((manual===null?u*u*(3-2*u):manual)-opening)*k
- let target=focus>=0?1:0;mag+=(target-mag)*k;zoom+=(goal-zoom)*k
- let text=opening>.45?'Refermer':'Ouvrir ADN';if(openBtn.textContent!==text)openBtn.textContent=text
+ if(now-last<25||(!alive&&!dirty))return
+ let dt=Math.min(.06,(now-last)/1000);last=now;if(alive)t+=dt
+ if(spin){aim((goal<0?-1:1)*(Math.abs(goal)+dt*.14));if(Math.abs(goal)>=1)pause()}
+ let k=1-Math.exp(-dt*9);pos+=(goal-pos)*k;if(Math.abs(pos-goal)<.0008)pos=goal
+ let u=Math.abs(pos);kick*=1-k;angle=-.16*(1-u)+pos*1.57;pitch=.12*(1-u);zoom=1+u*1.19+kick;opening=u*u*(3-2*u);mag=u*.65
+ let text=Math.abs(goal)>.96?'Refermer':'Ouvrir ADN';if(openBtn.textContent!==text)openBtn.textContent=text
  if(dirty)dirty--;draw()
 }
 requestAnimationFrame(tick)
 return draw
 }
-
 paint=initScene()
 </script></html>
