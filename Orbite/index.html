@@ -25,7 +25,7 @@ dialog{width:min(640px,86vw);max-height:calc(100dvh - 16px);overflow:auto;paddin
 #simTop{top:10px!important;left:var(--g)!important}#simTools{bottom:var(--b)!important;left:var(--g)!important}#simTop button,#simTools button{min-height:40px;min-width:42px}#simLabels span{font-size:12px!important}#simLabels q{display:none}
 @media(orientation:portrait){body::after{content:'Tourne ton iPhone en paysage';position:fixed;inset:0;display:grid;place-items:center;background:#050c15;color:#e4f5ff;font-size:20px;z-index:99}}
 </style>
-<div hidden><span id="status"></span><span id="heading"></span><button id="brain"></button><button id="work"></button></div><div id="stage" class="stage"><div class="space"><canvas id="network" aria-label="Réseau en trois dimensions. Les huit rubriques sont aussi accessibles par les boutons."></canvas><div class="hint">Glisse à gauche ou à droite pour révéler les branches</div><div class="tools"><button onclick="toolsPage('libraryBox','Recherche & sauvegardes')">⌕ Recherche</button><button onclick="toolsPage('business','Activité')">Activité</button><button id="openBtn">Ouvrir ADN</button><button id="autoBtn">▷ Rotation</button><button id="minusBtn" aria-label="Réduire">−</button><button id="plusBtn" aria-label="Agrandir">＋</button><button id="resetBtn">Recentrer</button><button id="motionBtn">Ⅱ Effets</button></div><button hidden id="backBtn">← Vue globale</button></div></div><section id="sim" hidden aria-label="Simulateur de l’entreprise"><div id="simView"><canvas id="simSky"></canvas><canvas id="simCanvas" aria-label="Bureau en trois dimensions. Les agents sont aussi accessibles dans l’onglet Équipe."></canvas><div id="simLabels"></div><p id="simFail" hidden>La 3D n’est pas disponible sur cet appareil. Les agents travaillent quand même : tout est dans le panneau.</p><div id="simTop"><button id="simClose" onclick="closeSim()">← Cerveau</button><button id="simHome" hidden onclick="pickAgent(-1)">Vue d’ensemble</button></div><div id="simTools"><button onclick="office&&office.zoom(1.18)" aria-label="Réduire">−</button><button onclick="office&&office.zoom(.85)" aria-label="Agrandir">＋</button><button onclick="pickAgent(-1)">Recentrer</button><button id="simPlay">Ⅱ Pause</button></div></div><aside id="simPanel"><h2>Entreprise</h2><p id="simBrief" aria-live="polite"></p><div id="simStats"></div><label class="auto"><input type="checkbox" id="simAuto">Les agents créent seuls les tâches de suivi</label><nav id="simTabs"><button data-tab="news">Nouvelles</button><button data-tab="team">Équipe</button><button data-tab="files">Dossiers</button></nav><div id="simBody"></div></aside></section><div id="sheet" hidden><div class="line"><button onclick="goBack()">← Retour</button><h2 id="sheetTitle"></h2><button onclick="closeAll()">× Fermer</button></div><section id="folder" hidden><div hidden><div class="line"><h2>Branches</h2><small id="total"></small></div><div id="branches"></div></div><div id="spaces"></div><div class="line" id="addLine"><b id="branchTitle"></b><button class="primary" onclick="edit(kinds[branch])">＋ Ajouter</button></div><div id="talk"><div class="line"><b id="chatName"></b><button onclick="clearChat()">Effacer</button></div><div id="feed" aria-live="polite"></div><nav><button onclick="chatSend(1)">Aujourd’hui</button><button onclick="chatSend(2)">Ma journée complète</button></nav><textarea rows="2" id="msg" maxlength="1600" placeholder="Que dois-je faire aujourd’hui ?"></textarea><div class="line"><small>Agenda local · IA via API</small><button class="primary" id="sendChat" onclick="chatSend()">Envoyer</button></div></div><div id="sideList"></div></section><div id="reader" hidden></div><div id="libraryBox" hidden><article style="margin:0 0 14px;padding:10px 14px"><div class="line"><input type="search" id="lookup" style="flex:1;min-width:170px" placeholder="Rechercher une note, un client, un projet…   Ctrl + K" oninput="findAll()"><button id="pins" onclick="toolsPage('home','Assistant');question.focus();question.scrollIntoView({block:'center'})">Assistant</button></div><div id="hits" style="max-height:300px;overflow:auto"></div></article><article style="margin-top:22px"><div class="line"><h2>Mes données · Orbite 2</h2><nav><button onclick="backup()">Exporter une sauvegarde</button><button onclick="restoreFile.click()">Importer</button><input hidden type="file" id="restoreFile" accept=".json"></nav></div><small>Les fiches restent dans le profil local de cette application. Exporte une copie avant de déplacer le fichier, de changer de navigateur ou d’effacer les données. Évite la navigation privée.</small></article></div><section id="home" hidden class="grid"><div><article id="hero"><small>✳ &nbsp; ASSISTANT</small><h2>Sur quoi travaille-t-on ?</h2>
+<div hidden><span id="status"></span><span id="heading"></span><button id="brain"></button><button id="work"></button></div><div id="stage" class="stage"><div class="space"><canvas id="skyBox" aria-hidden="true"></canvas><canvas id="network" aria-label="Réseau en trois dimensions. Les huit rubriques sont aussi accessibles par les boutons."></canvas><div class="hint">Glisse à gauche ou à droite pour révéler les branches</div><div class="tools"><button onclick="toolsPage('libraryBox','Recherche & sauvegardes')">⌕ Recherche</button><button onclick="toolsPage('business','Activité')">Activité</button><button id="openBtn">Ouvrir ADN</button><button id="autoBtn">▷ Rotation</button><button id="minusBtn" aria-label="Réduire">−</button><button id="plusBtn" aria-label="Agrandir">＋</button><button id="resetBtn">Recentrer</button><button id="motionBtn">Ⅱ Effets</button></div><button hidden id="backBtn">← Vue globale</button></div></div><section id="sim" hidden aria-label="Simulateur de l’entreprise"><div id="simView"><canvas id="simSky"></canvas><canvas id="simCanvas" aria-label="Bureau en trois dimensions. Les agents sont aussi accessibles dans l’onglet Équipe."></canvas><div id="simLabels"></div><p id="simFail" hidden>La 3D n’est pas disponible sur cet appareil. Les agents travaillent quand même : tout est dans le panneau.</p><div id="simTop"><button id="simClose" onclick="closeSim()">← Cerveau</button><button id="simHome" hidden onclick="pickAgent(-1)">Vue d’ensemble</button></div><div id="simTools"><button onclick="office&&office.zoom(1.18)" aria-label="Réduire">−</button><button onclick="office&&office.zoom(.85)" aria-label="Agrandir">＋</button><button onclick="pickAgent(-1)">Recentrer</button><button id="simPlay">Ⅱ Pause</button></div></div><aside id="simPanel"><h2>Entreprise</h2><p id="simBrief" aria-live="polite"></p><div id="simStats"></div><label class="auto"><input type="checkbox" id="simAuto">Les agents créent seuls les tâches de suivi</label><nav id="simTabs"><button data-tab="news">Nouvelles</button><button data-tab="team">Équipe</button><button data-tab="files">Dossiers</button></nav><div id="simBody"></div></aside></section><div id="sheet" hidden><div class="line"><button onclick="goBack()">← Retour</button><h2 id="sheetTitle"></h2><button onclick="closeAll()">× Fermer</button></div><section id="folder" hidden><div hidden><div class="line"><h2>Branches</h2><small id="total"></small></div><div id="branches"></div></div><div id="spaces"></div><div class="line" id="addLine"><b id="branchTitle"></b><button class="primary" onclick="edit(kinds[branch])">＋ Ajouter</button></div><div id="talk"><div class="line"><b id="chatName"></b><button onclick="clearChat()">Nouvelle discussion</button></div><div id="feed" aria-live="polite"></div><nav><button onclick="chatSend(1)">Aujourd’hui</button><button onclick="chatSend(2)">Ma journée complète</button><button onclick="pasteAnswer()">Garder une réponse</button></nav><textarea rows="2" id="msg" maxlength="1600" placeholder="Que dois-je faire aujourd’hui ?"></textarea><div class="line"><small>Agenda local · IA via API</small><button class="primary" id="sendChat" onclick="chatSend()">Envoyer</button></div></div><div id="sideList"></div></section><div id="reader" hidden></div><div id="libraryBox" hidden><article style="margin:0 0 14px;padding:10px 14px"><div class="line"><input type="search" id="lookup" style="flex:1;min-width:170px" placeholder="Rechercher une note, un client, un projet…   Ctrl + K" oninput="findAll()"><button id="pins" onclick="toolsPage('home','Assistant');question.focus();question.scrollIntoView({block:'center'})">Assistant</button></div><div id="hits" style="max-height:300px;overflow:auto"></div></article><article style="margin-top:22px"><div class="line"><h2>Mes données · Orbite 2</h2><nav><button onclick="backup()">Exporter une sauvegarde</button><button onclick="restoreFile.click()">Importer</button><input hidden type="file" id="restoreFile" accept=".json"></nav></div><small>Les fiches restent dans le profil local de cette application. Exporte une copie avant de déplacer le fichier, de changer de navigateur ou d’effacer les données. Évite la navigation privée.</small></article></div><section id="home" hidden class="grid"><div><article id="hero"><small>✳ &nbsp; ASSISTANT</small><h2>Sur quoi travaille-t-on ?</h2>
 <textarea id="question" maxlength="3000" rows="4" placeholder="Prépare une légende Instagram pour la création d’un site vitrine…"></textarea>
 <div class="line"><small id="count"></small><button id="go" onclick="ask()">Préparer la demande →</button></div></article>
 <details><summary>Fiches sélectionnées</summary><div id="sources" class="body"></div></details>
@@ -48,6 +48,7 @@ let terms=norm(lookup.value).trim().split(/\s+/).filter(Boolean)
 pins.textContent='Assistant · '+picked.size+' / 4'
 let result=rows.map((r,i)=>({r,i,score:terms.reduce((score,t)=>score+(norm(r.title+' '+r.topic).includes(t)?3:1),0)})).filter(({r})=>terms.length?terms.every(t=>norm(desc(r)).includes(t)):picked.has(r)).sort((a,b)=>b.score-a.score)
 hits.innerHTML=(terms.length&&!result.length?'<p>Aucune fiche trouvée.</p>':'')+result.map(({r,i})=>'<div class="line card"><button class="read" onclick="lookup.value=String();findAll();readItem('+i+')">'+esc(r.title)+'</button><small>'+esc(r.kind+' · '+r.topic)+'</small><button onclick="pin('+i+')">'+(picked.has(r)?'Retirer':'＋ Contexte')+'</button></div>').join('')
+if(terms.length){let d=mem.filter(m=>{let x=norm(m.msgs.map(a=>a.text).join(' '));return terms.every(t=>x.includes(t))}).slice(0,12);if(d.length)hits.innerHTML=(result.length?hits.innerHTML:'')+d.map(memRow).join('')}
 }
 document.onkeydown=e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();toolsPage('libraryBox','Recherche')}if(e.key==='Escape'&&!modal.open&&!review.open){if(sheet.hidden&&simOn)closeSim();else if(sheet.hidden)closeAll();else goBack()}}
 let branch=0,paint=null;let rows=[],filter='Tout',businessMode=false,current=null
@@ -84,7 +85,7 @@ function openFolder(id,delay=0){if(window.diveZoom)diveZoom();
  if(id==='root')path=[];else path.push(id)
  let title=kinds[branch],show=id==='root',extra=''
  if(show){
- let choices=[['files','Toutes les fiches'],['chat','Chat & agenda']]
+ let choices=[['files','Toutes les fiches'],['chat','Chat & agenda'],['mem','Discussions ('+mem.filter(m=>m.i===branch).length+')']]
  if(branch===1)choices.unshift(['main','Designer-Web'],['expo','Sites d’exposition'])
  if(branch===6)choices.unshift(['ad','Création de pub IA'],['aud','Analyse des abonnés'],['dm','Automatisation des DM'])
  extra=folders(choices)
@@ -99,6 +100,7 @@ function openFolder(id,delay=0){if(window.diveZoom)diveZoom();
  if(id==='ad'){title='Studio pub · @designerwebfr';extra='<label>Offre<input id="offer" placeholder="Création de site vitrine"></label><label>Public<input id="audience" placeholder="Commerçants locaux"></label><label>Objectif<input id="objective" placeholder="Obtenir des demandes de devis"></label><select id="formatAd"><option>Story</option><option>Reel</option><option>Carrousel</option></select><button class="primary" onclick="adPrompt()">Créer une publicité avec l’IA</button><p><small>La réponse arrive dans le chat. Tu peux ensuite en faire un brouillon.</small></p>'}
  if(id==='aud'){title='Analyse des abonnés';extra='<p>Relevés manuels de @designerwebfr</p><label>Date<input type="date" id="metricDate" value="'+dayKey()+'"></label><label>Abonnés<input type="number" min="0" id="fans"></label><label>Interactions sur la période<input type="number" min="0" id="interactions"></label><button onclick="addMetric()">Enregistrer le relevé</button><div id="metrics"></div>'}
  if(id==='dm'){title='DM · Simulation locale';extra='<p>Teste une règle de réponse automatique. Aucun message ne sera envoyé.</p><label>Mot-clé<input id="trigger" placeholder="devis"></label><label>Réponse<textarea id="replyDM"></textarea></label><button onclick="addRule()">Ajouter la règle</button><div id="rules"></div><label>Message reçu à simuler<textarea id="incoming"></textarea></label><button onclick="simulate()">Simuler</button><div id="inbox"></div>'}
+ if(id.startsWith('mem')){title=id==='mem'?kinds[branch]+' · Discussions':mem.find(m=>'mem:'+m.id===id)?.title||'Discussion';extra=memView(id)}
  spaces.innerHTML=extra
  talk.hidden=id!=='chat';sideList.hidden=id!=='files';addLine.hidden=!show&&id!=='files'
  reveal('folder',title,delay)
@@ -148,6 +150,35 @@ function validate(data){if(!Array.isArray(data)||!data.every(r=>r&&kinds.include
 restoreFile.onchange=async()=>{try{let data=validate(JSON.parse(await restoreFile.files[0].text()));if(confirm('Remplacer les fiches actuelles par les '+data.length+' fiches de la sauvegarde ?'))save(data)}catch{alert('Sauvegarde invalide.')}restoreFile.value=''}
 try{rows=validate(JSON.parse(localStorage.getItem(storageKey)||'[]'));document.getElementById('status').textContent='● Données locales'}catch{document.getElementById('status').textContent='Stockage inaccessible';alert('Impossible de lire les données. Vérifie le stockage du navigateur.')}
 const threads=kinds.map((k,i)=>{try{return JSON.parse(localStorage.getItem('orbite.chat.'+i)||'[]')}catch{return []}})
+// ===== Mémoire : chaque discussion est gardée, chaque donnée fait pousser une branche =====
+let mem=[];try{mem=JSON.parse(localStorage.getItem('orbite.memoire')||'[]')}catch{}
+function memSave(){try{localStorage.setItem('orbite.memoire',JSON.stringify(mem))}catch{alert('Discussion non enregistrée. Stockage plein.')}}
+function remember(i,name,text){let now=Date.now(),m=mem.find(m=>m.i===i&&m.on);if(m&&now-m.t2>216e5){m.on=false;m=null}
+ if(!m){m={id:now.toString(36)+i,i,t:now,t2:now,on:true,title:'',msgs:[]};mem.unshift(m)}
+ m.msgs.push({name,text});m.t2=now;if(!m.title||name==='Moi'&&!m.named){m.title=text.replace(/\s+/g,' ').slice(0,70);m.named=name==='Moi'}memSave()}
+if(!localStorage.getItem('orbite.memoire'))threads.forEach((a,i)=>a.forEach(m=>remember(i,m.name,m.text)))
+const memDate=t=>new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
+const memRow=m=>'<div class="card"><small>'+kinds[m.i]+' · '+memDate(m.t2)+' · '+m.msgs.length+' message'+(m.msgs.length>1?'s':'')+'</small><div><button class="read" onclick="openMem(\''+m.id+'\')">↗ '+esc(m.title)+'</button></div></div>'
+function openMem(id){let m=mem.find(m=>m.id===id);if(!m)return;if(branch!==m.i||sheet.hidden||folder.hidden){branch=m.i;showBranch();path=['mem']}openFolder('mem:'+id)}
+function dropMem(id){if(confirm('Supprimer cette discussion du cerveau ?')){mem=mem.filter(m=>m.id!==id);memSave();path=[];openFolder('mem')}}
+function memView(id){let list=mem.filter(m=>m.i===branch);if(id==='mem')return list.map(memRow).join('')||'<p>Aucune discussion pour l’instant. Chaque échange du chat sera gardé ici.</p>'
+ let m=mem.find(m=>'mem:'+m.id===id);return m?'<small>'+memDate(m.t)+'</small>'+m.msgs.map(a=>'<div class="bubble"><small>'+esc(a.name)+'</small><div class="body">'+esc(a.text)+'</div></div>').join('')+'<p><button onclick="dropMem(\''+m.id+'\')">Supprimer</button></p>':''}
+function pasteAnswer(){let t=msg.value.trim();if(!t){msg.placeholder='Colle ici la réponse de ChatGPT, puis touche à nouveau « Garder une réponse »';return msg.focus()}msg.value='';say(branch,'ChatGPT',t)}
+const hue=['#7df5c0','#5ce1ff','#b28cff','#ffd27a','#6dffa3','#ff9a7a','#ff7fc0','#e7fcff']
+const hash=s=>{let a=2166136261;for(let i=0;i<s.length;i++)a=Math.imul(a^s.charCodeAt(i),16777619);a=Math.imul(a^a>>>15,2246822507);return (a^a>>>13)>>>0}
+// Une fiche ou une discussion = une branche ; plus elle est riche, plus elle a de rameaux.
+function makeTwigs(points,hubs){let old=new Map(),first=true,sig=null,list=[],near=hubs.map(h=>Array.from({length:546},(_,i)=>i).sort((a,b)=>dist(points[a],points[h])-dist(points[b],points[h])).slice(0,70))
+ function dist(a,b){return (a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2}
+ return t=>{let now=rows.length+'|'+mem.length+'|'+mem.reduce((a,m)=>a+m.msgs.length,0)+'|'+(rows===sig?.rows);if(sig&&sig.now===now&&sig.rows===rows)return list
+  let seen={},items=rows.map(r=>({k:'r'+r.kind+r.title,i:kinds.indexOf(r.kind),title:r.title,n:1+Math.min(4,Math.floor(r.detail.length/60)+(r.topic?1:0)+(r.date?1:0)),open:()=>readItem(rows.indexOf(r))})).concat(mem.map(m=>({k:'m'+m.id,i:m.i,talk:true,title:m.title,n:Math.min(7,1+m.msgs.length),open:()=>openMem(m.id)}))).slice(0,240)
+  let next=new Map();list=items.map((it,j)=>{seen[it.k]=(seen[it.k]||0)+1;let key=it.k+'#'+seen[it.k],q=hash(key),R=()=>((q=Math.imul(q,1664525)+1013904223>>>0)/4294967296);R()
+   let a=points[near[it.i][Math.floor(R()*70)]],d=[a.x,(a.y-.1)*.95,a.z*1.25].map(v=>v+(R()-.5)*.55),l=Math.hypot(...d),len=(it.talk?.40:.30)+R()*.17;d=d.map(v=>v/l);len*=1-.5*Math.max(0,d[1])
+   let bend=[R()-.5,R()*.7-.1,R()-.5],at=f=>[a.x+(d[0]+bend[0]*f*.7)*len*f,a.y+(d[1]+bend[1]*f*.7)*len*f,a.z+(d[2]+bend[2]*f*.7)*len*f]
+   let segs=[Array.from({length:8},(_,n)=>[...at(n/7),n/7])]
+   for(let n=0;n<it.n;n++){let f=.3+.6*(n+R()*.6)/it.n,b=at(f),v=[R()-.5,R()-.35,R()-.5],g=.09+.07*R();segs.push([0,.5,1].map(e=>[b[0]+(v[0]+d[0]*.5)*g*e*1.6,b[1]+(v[1]+d[1]*.5+.2*e)*g*e*1.6,b[2]+(v[2]+d[2]*.5)*g*e*1.6,f+(1-f)*e]))}
+   let born=old.get(key)??(first?t+.3+(j%40)*.05:t);next.set(key,born);return {...it,segs,side:a.z<0?-1:1,born,fresh:!first&&!old.has(key)||old.fresh?.has(key),c:hue[it.i]}})
+  next.fresh=new Set(list.map((_,j)=>[...next.keys()][j]).filter((k,j)=>list[j].fresh));old=next;first=false;sig={now,rows};return list}
+}
 const bridge=typeof location==='undefined'?null:location.hash.match(/^#(\d{1,5})-([a-f0-9]{32})$/)
 let pending=new Set(),drafts=kinds.map(()=>''),shown=-1
 function dayKey(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -164,8 +195,8 @@ function refreshChat(){
  sendChat.disabled=pending.has(branch);sendChat.textContent=sendChat.disabled?'En cours…':'Envoyer'
  feed.scrollTop=feed.scrollHeight
 }
-function say(i,name,text){let a=threads[i];a.push({name,text});if(a.length>32)a.shift();try{localStorage.setItem('orbite.chat.'+i,JSON.stringify(a))}catch{alert('Historique non sauvegardé. Stockage plein.')}if(i===branch)refreshChat()}
-function clearChat(){if(!pending.has(branch)&&confirm('Effacer la discussion de cette catégorie ?')){threads[branch]=[];localStorage.removeItem('orbite.chat.'+branch);refreshChat()}}
+function say(i,name,text){remember(i,name,text);let a=threads[i];a.push({name,text});if(a.length>32)a.shift();try{localStorage.setItem('orbite.chat.'+i,JSON.stringify(a))}catch{alert('Historique non sauvegardé. Stockage plein.')}if(i===branch)refreshChat()}
+function clearChat(){if(!pending.has(branch)&&confirm('Commencer une nouvelle discussion ? Celle-ci reste dans le cerveau.')){mem.forEach(m=>{if(m.i===branch)m.on=false});memSave();threads[branch]=[];localStorage.removeItem('orbite.chat.'+branch);refreshChat()}}
 function chatContext(i,q){
  let words=norm(q).match(/[a-z0-9]{3,}/g)||[]
  let data=rows.filter(r=>i===7||r.kind===kinds[i]).map(r=>desc(r)).sort((a,b)=>words.filter(w=>norm(b).includes(w)).length-words.filter(w=>norm(a).includes(w)).length)
@@ -302,6 +333,51 @@ function makeCore(){
  return {points,edges}
 }
 
+// ===== Ciel : aurore, galaxie et étoiles animées =====
+function makeSky(cv){
+ const gl=cv.getContext('webgl2',{antialias:false,alpha:false});if(!gl)return null
+ const mk=(v,f)=>{let p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){let o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.linkProgram(p);return {p,u:n=>gl.getUniformLocation(p,n)}}
+ const GAL=`uniform vec2 R;uniform float T,X;vec2 gc(){return vec2(R.x/R.y*.27-X*.10,-.13);}const float TI=-.42,SQ=.44,SP=.045;`
+ const sky=mk(`void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1);gl_Position=vec4(q*4.-1.,0.,1.);}`,GAL+`out vec4 o;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+vec3 curtain(vec2 p,float k,float base,float amp,float hi){
+ float w=fb(vec2(p.x*1.1+k*7.+T*.03,T*.045+k*3.)),x=p.x+.34*(w-.5);
+ float y=p.y-base-amp*sin(x*2.3+T*.11+k*2.1)-.10*sin(x*5.1-T*.17+k)-.20*(w-.5);
+ float ray=.35+.9*pow(n(vec2(x*13.+k*9.,T*.22+k)),1.6)+.35*n(vec2(x*41.,T*.5));
+ float low=smoothstep(-.035,.035,y),up=exp(-max(y,0.)/(hi*(.55+.9*n(vec2(x*3.+k,T*.09)))));
+ float v=clamp(y/(hi*1.9),0.,1.);
+ vec3 c=mix(vec3(.10,1.,.52),vec3(.06,.82,.92),smoothstep(0.,.32,v));c=mix(c,vec3(.46,.28,1.),smoothstep(.25,.62,v));c=mix(c,vec3(1.,.27,.62),smoothstep(.58,1.,v));
+ return c*low*up*ray*(.45+.75*n(vec2(x*1.4-T*.05,k*5.)));}
+void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y;vec2 s=p+vec2(X*.07,0.);
+ vec3 c=mix(vec3(.010,.030,.060),vec3(.012,.014,.055),p.y+.5);
+ float neb=fb(s*1.8+vec2(T*.012,-T*.008));c+=vec3(.05,.02,.13)*pow(neb,2.2)*1.6+vec3(0.,.09,.10)*pow(fb(s*2.3+5.-T*.01),3.)*1.5;
+ // galaxie spirale
+ vec2 q=p-gc();q=mat2(cos(TI),-sin(TI),sin(TI),cos(TI))*q;q.y/=SQ;float r=length(q),a=atan(q.y,q.x)+T*SP;vec2 d=vec2(cos(a),sin(a))*r;
+ float dust=fb(d*9.+2.),arm=pow(.5+.5*cos(2.*a-5.2*log(r+.02)+1.6*(dust-.5)),2.2),f=exp(-r*4.6);
+ c+=f*arm*(.35+1.2*dust)*mix(vec3(.55,.62,1.),vec3(.95,.38,.85),smoothstep(.08,.5,r+.2*(dust-.5)))*.85;
+ c+=exp(-r*17.)*vec3(1.,.82,.58)*1.05+exp(-r*7.)*vec3(.30,.22,.38)*.55;
+ // rideaux d'aurore
+ vec3 A=curtain(s,0.,.10,.07,.24)*.80+curtain(s*1.13+vec2(.4,0.),1.,.02,.09,.19)*.46+curtain(s*.86-vec2(.3,0.),2.,.20,.06,.17)*.52;
+ c+=A*(1.-.30*exp(-dot(p*vec2(1.,1.5),p*vec2(1.,1.5))*7.));
+ c+=vec3(.02,.13,.10)*exp(-abs(p.y+.08)*5.)*(.6+.4*sin(T*.2));
+ // étoile filante
+ float k=floor(T/6.5),e=fract(T/6.5)*7.;if(e<1.){vec2 b=vec2((h(vec2(k,2.))-.6)*R.x/R.y,.25+.25*h(vec2(k,7.))),v=normalize(vec2(1.,-.35-.3*h(vec2(k,4.))));vec2 g=p-b-v*e*.75;float l=dot(g,v);c+=vec3(.8,1.,1.)*exp(-abs(dot(g,vec2(-v.y,v.x)))*900.)*smoothstep(-.24,0.,l)*step(l,0.)*sin(e*3.14);}
+ c=1.-exp(-c*1.25);o=vec4(c+(h(gl_FragCoord.xy*.013)-.5)/255.,1.);}`)
+ const dots=mk(GAL+`layout(location=0) in vec4 S;layout(location=1) in vec2 K;uniform float D;out vec3 c;out float b,z;void main(){vec2 p;float tw=.5+.5*sin(T*(.7+K.x*3.)+K.x*80.);
+ if(S.w<.5){float deep=.3+K.y;p=vec2((fract(S.x+T*.0012*deep-X*.05*deep)-.5)*R.x/R.y*1.04,(fract(S.y+T*.0005*deep)-.5)*1.04);b=(.30+.70*tw)*(.35+K.y*.65);z=(1.1+pow(K.y,7.)*11.)*D;c=K.x<.34?vec3(.62,.80,1.):K.x<.6?vec3(.72,1.,.90):K.x<.82?vec3(1.,.92,.82):vec3(.90,.74,1.);}
+ else{float a=S.x-T*SP,r=S.y;vec2 q=vec2(cos(a),sin(a))*r;q.y*=SQ;p=mat2(cos(TI),sin(TI),-sin(TI),cos(TI))*q+gc();b=(.45+.55*tw)*(1.-smoothstep(.45,.85,r));z=(1.1+pow(K.y,5.)*3.4)*D;c=mix(vec3(1.,.86,.66),mix(vec3(.62,.76,1.),vec3(1.,.62,.90),step(.72,K.x)),smoothstep(.04,.2,r));}
+ gl_Position=vec4(p*2.*vec2(R.y/R.x,1.),0.,1.);gl_PointSize=max(z,1.);}`,`in vec3 c;in float b,z;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float d=length(q),f=exp(-d*d*(z>6.?16.:3.));if(z>6.)f+=(exp(-abs(q.x)*26.)+exp(-abs(q.y)*26.))*.55*max(0.,1.-d);o=vec4(c*b*f*step(d,1.),0.);}`)
+ let seed=91,rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),L=[]
+ for(let i=0;i<2100;i++)L.push(rnd(),rnd(),0,0,rnd(),rnd())
+ for(let i=0;i<2300;i++){let r=.02+.72*Math.pow(rnd(),1.35),sp=(rnd()+rnd()+rnd()-1.5)*.62;L.push(2.6*Math.log(r+.02)+(i%2)*Math.PI+sp,r+(rnd()-.5)*.03,0,1,rnd(),rnd())}
+ const N=L.length/6,va=gl.createVertexArray(),no=gl.createVertexArray();gl.bindVertexArray(va);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(L),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,24,16)
+ const S=['R','T','X','D'].map(n=>[n,sky.u(n),dots.u(n)])
+ return {draw(t,x=0){let w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;let d=Math.min(devicePixelRatio||1,1.75,Math.sqrt(1.5e6/(w*h))),W=Math.round(w*d),H=Math.round(h*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  gl.viewport(0,0,W,H);t+=40
+  for(const [k,P] of [[1,sky],[2,dots]]){gl.useProgram(P.p);gl.uniform2f(S[0][k],W,H);gl.uniform1f(S[1][k],t);gl.uniform1f(S[2][k],x);if(k===2){gl.uniform1f(S[3][2],d);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(va);gl.drawArrays(gl.POINTS,0,N)}else{gl.disable(gl.BLEND);gl.bindVertexArray(no);gl.drawArrays(gl.TRIANGLES,0,3)}}}}
+}
 function cosmos(w,h){
  const sky=document.createElement('canvas'),v=sky.getContext('2d')
  const W=sky.width=Math.min(1600,Math.ceil(w*1.25)),H=sky.height=Math.min(1300,Math.ceil(h*1.25))
@@ -327,7 +403,8 @@ function cosmos(w,h){
  return sky
 }
 function initScene(){
-const {points,edges,hubs}=makeBrain(),cv=document.querySelector('canvas'),g=cv.getContext('2d'),cache=new Map()
+const {points,edges,hubs}=makeBrain(),cv=document.getElementById('network'),g=cv.getContext('2d'),cache=new Map()
+let air=null;try{air=makeSky(skyBox)}catch(e){console.error(e)}const sprout=makeTwigs(points,hubs);let tips=[]
 const N=points.length,core=makeCore()
 points.push(...core.points)
 for(const e of core.edges){let q=[e[0]+N,e[1]+N];q.dna=e.dna;edges.push(q)}
@@ -350,7 +427,7 @@ function draw(){
  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h)
  let u=Math.abs(pos),s=Math.min(w/3.36,h/3.04),cy=h*.475
  const margin=.052+u*.06
- g.drawImage(sky,-w*(margin+pos*.043),-h*margin,w*(1+2*margin),h*(1+2*margin))
+ if(air)air.draw(t,pos);else g.drawImage(sky,-w*(margin+pos*.043),-h*margin,w*(1+2*margin),h*(1+2*margin))
  for(let i=0;i<148;i++){
  let x=((i*.618033+.1+Math.sin(t*.04+i)*.008+pos*.096)%1+1)%1*w,y=(i*.37331+.036+t*.002)%1*h
  g.globalAlpha=.48+.43*Math.sin(t*1.5+i);g.fillStyle='#bcdeff';g.beginPath();g.arc(x,y,.5+i%6*.16,0,7);g.fill()}
@@ -390,6 +467,19 @@ function draw(){
  let a=p[e[0]],b=p[e[1]]
  g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineWidth=e.dna?2.25-1.42*u:Math.max(.39,Math.min(1.35,s*.005)*(1-.68*u));g.strokeStyle=e.dna?(e[0]%2?'#fadc99':'#63edff'):e[0]%3?'#b3d5eb99':'#88d9ffac';g.stroke()}
  balls.forEach(a=>{g.globalAlpha=a.inside?opening:Math.min(1,.24+i*.029)*(1-opening*.29)*(1-.3*mag);if(g.globalAlpha>.02)bead(a.x,a.y,a.r,a.c)})})
+ tips=[];const wood=(1-.75*mag)*(1-opening*.35)
+ g.globalCompositeOperation='lighter'
+ const wands=sprout(t),news=wands.filter(b=>b.fresh&&t-b.born<7).sort((a,b)=>b.born-a.born)[0]
+ for(const b of wands){
+ let grow=Math.min(1,Math.max(0,(t-b.born)/2.2));if(!alive)grow=1;grow=1-(1-grow)**3;if(!grow)continue
+ const P=([x,y,z])=>{z+=b.side*opening*(.66+.16*y);y+=opening*.08;let q=z*A-x*B,Z=q*C+y*D,k=s*zoom*(1-.18*opening)*6/(6-Z);return {x:w/2+(x*A+z*B)*k,y:cy-(y*C-q*D)*k,z:Z}}
+ let end=null,mine=b===news;g.strokeStyle=g.fillStyle=b.c
+ b.segs.forEach((seg,n)=>{let last=P(seg[0]);if(seg[0][3]>=grow)return;g.globalAlpha=wood*(last.z<0?.42:.9);g.lineWidth=n?.9:1.7;g.beginPath();g.moveTo(last.x,last.y)
+ for(let j=1;j<seg.length;j++){let a=seg[j],f=seg[j-1][3];if(a[3]<=grow)last=P(a);else{let e=(grow-f)/(a[3]-f),o=seg[j-1];last=P([0,1,2].map(i=>o[i]+(a[i]-o[i])*e))}g.lineTo(last.x,last.y);if(a[3]>grow)break}
+ g.stroke();let R=n?1.5:b.talk?3.6:2.7;let ga=g.globalAlpha,hr=R*(4+Math.sin(t*2+b.born*9));g.globalAlpha=ga*.09;for(const e of [1,.7,.45]){g.beginPath();g.arc(last.x,last.y,hr*e,0,7);g.fill()}g.globalAlpha=ga;g.beginPath();g.arc(last.x,last.y,R,0,7);g.fill();if(!n)end=last})
+ if(end){tips.push({...end,b});let age=t-b.born;if(mine&&age<7&&u<.4){g.globalCompositeOperation='source-over';g.globalAlpha=Math.min(1,age)*Math.min(1,(7-age));g.font='600 13px system-ui';let txt='＋ '+b.title.slice(0,34),W=g.measureText(txt).width+20,X=Math.max(8,Math.min(w-W-8,end.x+12)),Y=Math.max(8,end.y-34);g.fillStyle='#061523ee';g.beginPath();g.roundRect(X,Y,W,27,13);g.fill();g.fillStyle=b.c;g.fillText(txt,X+10,Y+18);g.globalCompositeOperation='lighter'}}
+ }
+ g.globalCompositeOperation='source-over'
  g.globalAlpha=1;targets=[]
  for(let j=0;j<39;j++){
  let f=t*.78+j*.713,edge=edges[(Math.floor(f)*31+j*113)%edges.length],a=p[edge[0]],v=p[edge[1]]
@@ -420,7 +510,7 @@ function draw(){
 }
 function resize(){
  w=cv.clientWidth;h=cv.clientHeight;if(!w||!h)return
- d=Math.min(devicePixelRatio,2.25);cv.width=w*d;cv.height=h*d;sky=cosmos(w,h);draw()
+ d=Math.min(devicePixelRatio,2.25);cv.width=w*d;cv.height=h*d;if(!air)sky=cosmos(w,h);draw()
 }
 new ResizeObserver(resize).observe(cv)
 function pause(){spin=false;autoBtn.textContent='▷ Rotation'}
@@ -429,7 +519,7 @@ function moveBy(z){pause();aim((goal<0?-1:1)*Math.max(0,Math.abs(goal)+z))}
 cv.onpointerdown=e=>{pause();cv.setPointerCapture(e.pointerId);down=[e.clientX,e.clientY,goal]}
 cv.onpointermove=e=>{if(!down)return;let dx=e.clientX-down[0];if(Math.abs(dx)>3){focus=-1;aim(down[2]+dx/Math.min(510,w*.68));if(Math.abs(goal)===1){down[0]=e.clientX;down[2]=goal}down[3]=true}}
 cv.onpointercancel=()=>down=null
-cv.onpointerup=e=>{if(!down)return;let click=!down[3]&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6;down=null;if(click){let a=targets.find(a=>Math.hypot(a.x-e.offsetX,a.y-e.offsetY)<17||e.offsetX>=a.X&&e.offsetX<=a.X+a.width&&e.offsetY>=a.Y&&e.offsetY<=a.Y+30);if(a)choose(a.i);else if(!targets.length)moveBy(.19)}}
+cv.onpointerup=e=>{if(!down)return;let click=!down[3]&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6;down=null;if(click){let a=targets.find(a=>Math.hypot(a.x-e.offsetX,a.y-e.offsetY)<17||e.offsetX>=a.X&&e.offsetX<=a.X+a.width&&e.offsetY>=a.Y&&e.offsetY<=a.Y+30);let twig=Math.abs(pos)<.3&&tips.map(q=>[Math.hypot(q.x-e.offsetX,q.y-e.offsetY)-q.z*3,q]).sort((a,b)=>a[0]-b[0])[0];if(a)choose(a.i);else if(twig&&twig[0]<20)twig[1].b.open();else if(!targets.length)moveBy(.19)}}
 cv.onwheel=e=>{e.preventDefault();moveBy(-Math.sign(e.deltaY)/7)}
 plusBtn.onclick=()=>moveBy(1/7);minusBtn.onclick=()=>moveBy(-1/7)
 window.diveZoom=()=>{kick=.115;dirty=80}
@@ -677,7 +767,7 @@ const team=[
 {name:'Sam',job:'Veille des sites',color:'#7fe3e0',skin:'#e8b690',hair:'#8a4b2a',pants:'#22344a',cut:'short',role:'Vérifie que ton site répond et prépare les mises à jour mensuelles.'},
 {name:'Alma',job:'Direction',color:'#f3f6fa',skin:'#d9a077',hair:'#3a2a3f',pants:'#3a4c63',cut:'bun',glasses:1,role:'Réunit les nouvelles de l’équipe et te fait le point.'}]
 const ENT=7,DAY=864e5,ideas=['Pourquoi créer un site vitrine ?','3 erreurs sur une page d’accueil','De la maquette à la mise en ligne','Un site à jour inspire confiance','Ce que tes clients cherchent sur ton site','Avant / après : refonte d’une page d’accueil']
-let corp={done:{},log:[],auto:true,check:null},office=null,tab='news',agentOn=-1,simOn=false,labels=[],checkTimer=0
+let simAir=null,corp={done:{},log:[],auto:true,check:null},office=null,tab='news',agentOn=-1,simOn=false,labels=[],checkTimer=0
 try{corp={...corp,...JSON.parse(localStorage.getItem('orbite.entreprise')||'{}')}}catch{}
 function corpSave(){try{localStorage.setItem('orbite.entreprise',JSON.stringify(corp))}catch{}}
 function tell(a,text,undo){corp.log.unshift({t:Date.now(),a,text,...(undo?{undo}:{})});corp.log.length=Math.min(80,corp.log.length);corpSave()}
@@ -745,7 +835,7 @@ function simRefresh(){
   h='<div class="who" style="--c:'+g.color+'"><button data-tab="news">← Équipe entière</button><h3>'+g.name+'</h3><small>'+g.job+'</small><p>'+g.role+'</p>'+(agentOn===5?'<p>'+(d.main?corp.check?(corp.check.ok?'Ton site répond':'Ton site ne répond pas')+', vérifié '+ago(corp.check.t)+'.':'Vérification en cours…':'Renseigne l’adresse de ton site pour que je le surveille.')+'</p><button data-go="'+(d.main?'recheck':'main')+'">'+(d.main?'Vérifier maintenant':'Renseigner mon site')+'</button>':'')+(agentOn===0?'<button data-go="Client">＋ Ajouter un client</button>':agentOn===2?'<button data-go="Projet web">＋ Ajouter un projet</button>':agentOn===3?'<button data-go="Recette">＋ Recette</button> <button data-go="Dépense">＋ Dépense</button>':'')+'</div>'+(mine.map(missionCard).join('')||'<p class="calm">Rien à décider de mon côté.</p>')+log.map(([l,i])=>logLine(l,i)).join('')
  }else if(tab==='news')h=(rows.length?'':'<nav style="margin-bottom:12px"><button class="primary" data-go="Client">＋ Ajouter un client</button><button data-go="Projet web">＋ Ajouter un projet</button></nav>')+(list.map(missionCard).join('')||(rows.length?'<p class="calm">Tout est à jour.</p>':''))+(corp.log.length?'<h3>Journal</h3>'+corp.log.slice(0,25).map(logLine).join(''):'')
  else if(tab==='team')h=team.map((g,i)=>'<button class="mate" data-agent="'+i+'" style="--c:'+g.color+'"><b>'+g.name+'</b><small>'+g.job+'</small><span>'+(i===6?'Fait le point':n[i]?n[i]+' à décider':'À jour')+'</span></button>').join('')
- else h='<div class="folders">'+kinds.slice(1,ENT).map((k,i)=>'<button data-folder="'+(i+1)+'">'+k+'<br><small>'+rows.filter(r=>r.kind===k).length+' fiche'+(rows.filter(r=>r.kind===k).length>1?'s':'')+'</small></button>').join('')+'</div><div class="folders"><button data-go="main">Designer-Web<br><small>Mon site</small></button><button data-go="chat">Chat de l’équipe<br><small>Agenda et questions</small></button></div>'
+ else h='<div class="folders">'+kinds.slice(1,ENT).map((k,i)=>'<button data-folder="'+(i+1)+'">'+k+'<br><small>'+rows.filter(r=>r.kind===k).length+' fiche'+(rows.filter(r=>r.kind===k).length>1?'s':'')+'</small></button>').join('')+'</div><div class="folders"><button data-go="main">Designer-Web<br><small>Mon site</small></button><button data-go="chat">Chat de l’équipe<br><small>Agenda et questions</small></button><button data-go="mem">Discussions<br><small>Tout ce qui s’est dit</small></button></div>'
  simBody.innerHTML=h
  labels.forEach((l,i)=>{l.n.textContent=n[i]||'';l.n.hidden=!n[i]||i===6;let m=list.find(m=>m.a===i);l.text=m?m.title:''})
  if(office)office.screen(board(d))
@@ -760,7 +850,7 @@ function board(d){let c=document.createElement('canvas');c.width=1024;c.height=5
 function openSim(){
  seq++;sheet.hidden=true;reader.hidden=true;path=[];branch=ENT;simOn=true;businessMode=true;sim.hidden=false
  if(!office&&office!==false){
-  simSky.replaceWith(Object.assign(cosmos(innerWidth,innerHeight),{id:'simSky'}))
+  try{simAir=makeSky(simSky)}catch{}if(!simAir)simSky.replaceWith(Object.assign(cosmos(innerWidth,innerHeight),{id:'simSky'}))
   simLabels.innerHTML=team.map((g,i)=>'<button style="--c:'+g.color+'" data-agent="'+i+'"><q hidden></q><span>'+g.name+' <i></i></span></button>').join('')
   labels=[...simLabels.children].map(el=>({el,q:el.querySelector('q'),n:el.querySelector('i'),text:''}))
   try{office=makeOffice(simCanvas,team,pickAgent,placeLabels)||false}catch(e){console.error(e);office=false}
@@ -771,7 +861,7 @@ function openSim(){
 }
 function closeSim(){simOn=false;businessMode=false;sim.hidden=true;if(office)office.stop();clearInterval(checkTimer);closeAll()}
 function pickAgent(i){agentOn=i;if(office)office.focus(i);simRefresh();simBody.scrollTop=0;simHome.hidden=i<0}
-function placeLabels(p,yaw){let w=simCanvas.clientWidth;p.forEach((a,i)=>{let l=labels[i];if(!l)return;l.el.style.transform='translate('+a.x.toFixed(1)+'px,'+a.y.toFixed(1)+'px) translate(-50%,-100%)';l.el.style.zIndex=Math.round(900-a.z*10);let show=a.say&&!!l.text&&w>520;if(l.q.hidden===show){l.q.hidden=!show;l.q.textContent=l.text}});let s=document.getElementById('simSky');s.style.transform='scale(1.2) translateX('+(Math.sin(yaw)*6).toFixed(2)+'%)'}
+function placeLabels(p,yaw){let w=simCanvas.clientWidth;p.forEach((a,i)=>{let l=labels[i];if(!l)return;l.el.style.transform='translate('+a.x.toFixed(1)+'px,'+a.y.toFixed(1)+'px) translate(-50%,-100%)';l.el.style.zIndex=Math.round(900-a.z*10);let show=a.say&&!!l.text&&w>520;if(l.q.hidden===show){l.q.hidden=!show;l.q.textContent=l.text}});if(simAir){simAir.draw(performance.now()/1000,Math.sin(yaw)*1.5);return}let s=document.getElementById('simSky');s.style.transform='scale(1.2) translateX('+(Math.sin(yaw)*6).toFixed(2)+'%)'}
 sim.onclick=async e=>{
  let b=e.target.closest('button');if(!b)return;let s=b.dataset
  if(s.agent)return pickAgent(+s.agent)
@@ -780,7 +870,7 @@ sim.onclick=async e=>{
  if(s.undo){let l=corp.log[+s.undo],id=l.undo;delete l.undo;corpSave();save(rows.filter(r=>r.auto!==id));tell(l.a,'Tâche annulée, je ne la recrée pas.');return simRefresh()}
  if(s.go){if(s.go==='recheck'){b.disabled=true;b.textContent='Vérification…';await checkSite();return simRefresh()}
   if(s.go==='main'){branch=1;showBranch();return openFolder('main')}
-  if(s.go==='chat'){branch=ENT;showBranch();return openFolder('chat')}
+  if(s.go==='chat'||s.go==='mem'){branch=ENT;showBranch();return openFolder(s.go)}
   return edit(s.go)}
  if(!s.do)return
  let box=b.closest('.mission'),m=missions().find(m=>m.id===box.dataset.id);if(!m)return simRefresh()
@@ -802,7 +892,7 @@ simPlay.onclick=()=>{if(office)simPlay.textContent=office.toggle()?'Ⅱ Pause':'
 </script><script>
 // Réglages propres au téléphone
 backup=()=>{let nom='Orbite-'+dayKey()+'.json',t=JSON.stringify(rows);if(!versIOS('partager',t,nom)){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=nom;a.click()}}
-submitAI=async()=>{let t=reviewText.value.trim();if(!t)return;await navigator.clipboard.writeText(t).catch(()=>{});review.close();say(branch,'Orbite','Ta demande est copiée. Colle-la dans ChatGPT, puis garde la réponse dans une fiche.');let a=document.createElement('a');a.href='https://chatgpt.com/';a.target='_blank';a.rel='noopener';a.click()}
+submitAI=async()=>{let t=reviewText.value.trim();if(!t)return;await navigator.clipboard.writeText(t).catch(()=>{});review.close();let q=msg.value.trim();msg.value='';if(q)say(branch,'Moi',q);say(branch,'Orbite','Ta demande est copiée. Colle-la dans ChatGPT, puis reviens coller sa réponse ici et touche « Garder une réponse ».');let a=document.createElement('a');a.href='https://chatgpt.com/';a.target='_blank';a.rel='noopener';a.click()}
 lookup.placeholder='Rechercher une note, un client, un projet…'
 {let h=review.querySelector('h2'),p=review.querySelector('p'),b=review.querySelector('.primary');h.textContent='Demander à ChatGPT';p.textContent='Vérifie ou modifie les extraits. Orbite copie la demande et ouvre ChatGPT.';b.textContent='Copier et ouvrir ChatGPT'
 for(const e of review.querySelectorAll('nav a,nav button:last-of-type:not(.primary)'))e.remove()

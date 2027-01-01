@@ -1,7 +1,7 @@
 
 // Réglages propres au téléphone
 backup=()=>{let nom='Orbite-'+dayKey()+'.json',t=JSON.stringify(rows);if(!versIOS('partager',t,nom)){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=nom;a.click()}}
-submitAI=async()=>{let t=reviewText.value.trim();if(!t)return;await navigator.clipboard.writeText(t).catch(()=>{});review.close();say(branch,'Orbite','Ta demande est copiée. Colle-la dans ChatGPT, puis garde la réponse dans une fiche.');let a=document.createElement('a');a.href='https://chatgpt.com/';a.target='_blank';a.rel='noopener';a.click()}
+submitAI=async()=>{let t=reviewText.value.trim();if(!t)return;await navigator.clipboard.writeText(t).catch(()=>{});review.close();let q=msg.value.trim();msg.value='';if(q)say(branch,'Moi',q);say(branch,'Orbite','Ta demande est copiée. Colle-la dans ChatGPT, puis reviens coller sa réponse ici et touche « Garder une réponse ».');let a=document.createElement('a');a.href='https://chatgpt.com/';a.target='_blank';a.rel='noopener';a.click()}
 lookup.placeholder='Rechercher une note, un client, un projet…'
 {let h=review.querySelector('h2'),p=review.querySelector('p'),b=review.querySelector('.primary');h.textContent='Demander à ChatGPT';p.textContent='Vérifie ou modifie les extraits. Orbite copie la demande et ouvre ChatGPT.';b.textContent='Copier et ouvrir ChatGPT'
 for(const e of review.querySelectorAll('nav a,nav button:last-of-type:not(.primary)'))e.remove()
