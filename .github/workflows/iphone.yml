@@ -51,10 +51,10 @@ jobs:
           xcodebuild -project Orbite.xcodeproj -scheme Orbite -configuration Debug -destination "id=$ID" -derivedDataPath sim CODE_SIGNING_ALLOWED=NO -quiet build
           xcrun simctl install "$ID" sim/Build/Products/Debug-iphonesimulator/Orbite.app
           n=0
-          for js in "1" "openBtn.onclick()" "choose(7)"; do
+          for js in "openSim();pickAgent(7)" "pubMake();openStudio(pubs[0])" "pubMake();openStudio(pubs[0]);setTimeout(()=>studio.querySelectorAll(`button`)[6].click(),2500)" "pubMake();openStudio(pubs[0]);pubVideo(pub).then(v=>pubSend(v,`pub.mp4`)).catch(x=>alert(x.message))"; do
             n=$((n+1)); xcrun simctl terminate "$ID" fr.orbite.personnel || true
             xcrun simctl launch "$ID" fr.orbite.personnel -essai "$js"; sleep 12
-            xcrun simctl io "$ID" screenshot capture$n-a.png; sleep 25
+            xcrun simctl io "$ID" screenshot capture$n-a.png; sleep 20
             xcrun simctl io "$ID" screenshot capture$n-b.png
           done
           xcrun simctl spawn "$ID" log show --last 8m --predicate 'process == "Orbite" OR process CONTAINS "WebKit.WebContent"' --style compact 2>/dev/null | grep -iE 'terminat|crash|jetsam|error|unrespons' | grep -v 'fr.orbite.*CoreAnalytics' | tail -60 > journal.txt || true
@@ -67,6 +67,6 @@ jobs:
       - name: Ranger les captures
         if: always()
         run: |
-          mkdir -p captures; cp journal.txt captures/ 2>/dev/null || true
+          mkdir -p captures; rm -f captures/*; cp journal.txt captures/ 2>/dev/null || true
           for f in capture*.png; do sips -Z 1100 "$f" --out captures/ >/dev/null || true; done
           git add -fA captures && git commit -qm "Captures de contrôle [skip ci]" && git push -q

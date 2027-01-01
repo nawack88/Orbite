@@ -100,16 +100,21 @@ final class Ecran: UIViewController, WKUIDelegate, WKNavigationDelegate {
         switch m["action"] {
         case "garder": Coffre.ecrire(texte)
         case "copier": UIPasteboard.general.string = texte
-        case "partager":
-            let nom = (m["nom"] ?? "Orbite.json").replacingOccurrences(of: "/", with: "-")
-            let fichier = FileManager.default.temporaryDirectory.appendingPathComponent(nom)
-            guard (try? Data(texte.utf8).write(to: fichier)) != nil else { return }
-            let feuille = UIActivityViewController(activityItems: [fichier], applicationActivities: nil)
-            feuille.popoverPresentationController?.sourceView = view
-            feuille.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
-            present(feuille, animated: true)
+        case "fichier":
+            if let d = Data(base64Encoded: texte) { partager(d, nom: m["nom"] ?? "pub.png") }
+        case "partager": partager(Data(texte.utf8), nom: m["nom"] ?? "Orbite.json")
         default: break
         }
+    }
+
+    private func partager(_ donnees: Data, nom brut: String) {
+        let nom = brut.replacingOccurrences(of: "/", with: "-")
+        let fichier = FileManager.default.temporaryDirectory.appendingPathComponent(nom)
+        guard (try? donnees.write(to: fichier)) != nil else { return }
+        let feuille = UIActivityViewController(activityItems: [fichier], applicationActivities: nil)
+        feuille.popoverPresentationController?.sourceView = view
+        feuille.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
+        present(feuille, animated: true)
     }
 
     // MARK: Liens
