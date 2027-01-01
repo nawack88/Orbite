@@ -51,7 +51,7 @@ jobs:
           xcodebuild -project Orbite.xcodeproj -scheme Orbite -configuration Debug -destination "id=$ID" -derivedDataPath sim CODE_SIGNING_ALLOWED=NO -quiet build
           xcrun simctl install "$ID" sim/Build/Products/Debug-iphonesimulator/Orbite.app
           n=0
-          for js in "openSim();pickAgent(7)" "pubMake();openStudio(pubs[0])" "pubMake();openStudio(pubs[0]);setTimeout(()=>studio.querySelectorAll(`button`)[6].click(),2500)" "pubMake();openStudio(pubs[0]);pubVideo(pub).then(v=>pubSend(v,`pub.mp4`)).catch(x=>alert(x.message))"; do
+          for js in "pubMake();openStudio(pubs[1]);pub.fmt=Object.keys(pubFmt)[1];pubView();setTimeout(()=>studio.querySelectorAll(\`button\`)[6].click(),3000)" "pubMake();openStudio(pubs[0]);pubVideo(pub).then(v=>pubSend(v,\`pub.mp4\`)).catch(x=>alert(x.message))"; do
             n=$((n+1)); xcrun simctl terminate "$ID" fr.orbite.personnel || true
             xcrun simctl launch "$ID" fr.orbite.personnel -essai "$js"; sleep 12
             xcrun simctl io "$ID" screenshot capture$n-a.png; sleep 20
