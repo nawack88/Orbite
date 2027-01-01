@@ -46,9 +46,11 @@ jobs:
           n=0
           for js in "1" "openBtn.onclick()" "choose(7)" "choose(2)" "edit('Client')"; do
             n=$((n+1)); xcrun simctl terminate "$ID" fr.orbite.personnel || true
-            xcrun simctl launch "$ID" fr.orbite.personnel -essai "$js"; sleep 9
-            xcrun simctl io "$ID" screenshot capture$n.png
+            xcrun simctl launch "$ID" fr.orbite.personnel -essai "$js"; sleep 12
+            xcrun simctl io "$ID" screenshot capture$n-a.png; sleep 25
+            xcrun simctl io "$ID" screenshot capture$n-b.png
           done
+          xcrun simctl spawn "$ID" log show --last 8m --predicate 'process == "Orbite" OR process CONTAINS "WebKit.WebContent"' --style compact 2>/dev/null | grep -iE 'terminat|crash|jetsam|error|unrespons' | grep -v 'fr.orbite.*CoreAnalytics' | tail -60 > journal.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -57,7 +59,7 @@ jobs:
           if-no-files-found: ignore
       - name: Ranger l'appli dans la branche
         run: |
-          mkdir -p telechargement && cp Orbite.ipa telechargement/ && cp capture*.png telechargement/ 2>/dev/null || true
+          mkdir -p telechargement && cp Orbite.ipa telechargement/ && rm -f telechargement/capture*; cp journal.txt telechargement/ 2>/dev/null || true; for f in capture*.png; do sips -Z 1100 "$f" --out telechargement/ >/dev/null || true; done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f telechargement && git commit -qm "Appli fabriquée [skip ci]" && git push -q

@@ -339,7 +339,7 @@ function makeSky(cv){
  const mk=(v,f)=>{let p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){let o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.linkProgram(p);return {p,u:n=>gl.getUniformLocation(p,n)}}
  const GAL=`uniform vec2 R;uniform float T,X;vec2 gc(){return vec2(R.x/R.y*.27-X*.10,-.13);}const float TI=-.42,SQ=.44,SP=.045;`
  const sky=mk(`void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1);gl_Position=vec4(q*4.-1.,0.,1.);}`,GAL+`out vec4 o;
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float h(vec2 p){ivec2 i=ivec2(floor(p));uint n=uint(i.x)*1597334677u^uint(i.y)*3812015801u;n=(n^(n>>15))*2246822519u;n^=n>>13;n*=3266489917u;n^=n>>16;return float(n>>8)/16777216.;}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
 vec3 curtain(vec2 p,float k,float base,float amp,float hi){
@@ -364,7 +364,7 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y;vec2 s=p+vec2(X*.07,0.);
  c+=vec3(.02,.13,.10)*exp(-abs(p.y+.08)*5.)*(.6+.4*sin(T*.2));
  // étoile filante
  float k=floor(T/6.5),e=fract(T/6.5)*7.;if(e<1.){vec2 b=vec2((h(vec2(k,2.))-.6)*R.x/R.y,.25+.25*h(vec2(k,7.))),v=normalize(vec2(1.,-.35-.3*h(vec2(k,4.))));vec2 g=p-b-v*e*.75;float l=dot(g,v);c+=vec3(.8,1.,1.)*exp(-abs(dot(g,vec2(-v.y,v.x)))*900.)*smoothstep(-.24,0.,l)*step(l,0.)*sin(e*3.14);}
- c=1.-exp(-c*1.25);o=vec4(c+(h(gl_FragCoord.xy*.013)-.5)/255.,1.);}`)
+ c=1.-exp(-c*1.25);o=vec4(c+(h(gl_FragCoord.xy)-.5)/255.,1.);}`)
  const dots=mk(GAL+`layout(location=0) in vec4 S;layout(location=1) in vec2 K;uniform float D;out vec3 c;out float b,z;void main(){vec2 p;float tw=.5+.5*sin(T*(.7+K.x*3.)+K.x*80.);
  if(S.w<.5){float deep=.3+K.y;p=vec2((fract(S.x+T*.0012*deep-X*.05*deep)-.5)*R.x/R.y*1.04,(fract(S.y+T*.0005*deep)-.5)*1.04);b=(.30+.70*tw)*(.35+K.y*.65);z=(1.1+pow(K.y,7.)*11.)*D;c=K.x<.34?vec3(.62,.80,1.):K.x<.6?vec3(.72,1.,.90):K.x<.82?vec3(1.,.92,.82):vec3(.90,.74,1.);}
  else{float a=S.x-T*SP,r=S.y;vec2 q=vec2(cos(a),sin(a))*r;q.y*=SQ;p=mat2(cos(TI),sin(TI),-sin(TI),cos(TI))*q+gc();b=(.45+.55*tw)*(1.-smoothstep(.45,.85,r));z=(1.1+pow(K.y,5.)*3.4)*D;c=mix(vec3(1.,.86,.66),mix(vec3(.62,.76,1.),vec3(1.,.62,.90),step(.72,K.x)),smoothstep(.04,.2,r));}
