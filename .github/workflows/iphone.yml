@@ -8,7 +8,11 @@ permissions:
   contents: read
 jobs:
   ipa:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +32,7 @@ jobs:
           ls -la Orbite.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: Orbite-iPhone
+          name: Orbite-iPhone-${{ matrix.mac }}
           path: Orbite.ipa
           if-no-files-found: error
       - name: Captures sur un iPhone simulé
@@ -48,6 +52,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: captures
+          name: captures-${{ matrix.mac }}
           path: capture*.png
           if-no-files-found: ignore
