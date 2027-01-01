@@ -1,0 +1,5 @@
+build/
+sim/
+Payload/
+*.ipa
+.DS_Store
